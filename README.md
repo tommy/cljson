@@ -2,38 +2,28 @@
 
 A simple web tool to convert between Clojure EDN and JSON.
 
-Hosted at [cljson.com](http://cljson.com).
+Hosted at [cljson.com](https://cljson.com).
 
-## Build and Run
+## Development
 
-```bash
-clojure -A:fig:build
-```
+Install the tools with [mise](https://mise.jdx.dev), then start the dev server:
 
 ```bash
-open localhost:9500
+mise install
+mise run dev
 ```
+
+Open http://localhost:9500. Saved changes reload in the browser.
 
 ## Deployment
 
-### One-time
-
-Install the AWS CLI and create a cljson profile with account keys.
-
-[AWS CLI installation instructions](https://docs.aws.amazon.com/cli/latest/userguide/install-macos.html#install-bundle-macos).
-
 ```bash
-aws --profile cljson configure
-```
-
-### Deploy
-
-```bash
-./deploy.sh
+mise run deploy --dry-run
+mise run deploy
 ```
 
 ## License
 
-Copyright © 2014 FIXME
+Copyright © 2014 Tommy Rogers
 
 Distributed under the Apache License Version 2.0.

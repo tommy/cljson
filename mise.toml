@@ -1,0 +1,32 @@
+[tools]
+java = "temurin-25"
+clojure = "1.12.8.1686"
+
+[tasks.dev]
+description = "Start the figwheel dev server and REPL on localhost:9500"
+# The REPL needs the terminal's stdin.
+raw = true
+run = "clojure -M:fig:build"
+
+[tasks.build]
+description = "Compile the production build into target/deploy"
+run = [
+  "rm -rf target/production target/deploy",
+  "clojure -M:fig:package",
+  "mkdir -p target/deploy",
+  "cp target/production/public/main.js resources/public/index.html target/deploy/",
+]
+
+[tasks.deploy]
+description = "Build, upload to S3, and clear the CloudFront cache"
+depends = ["build"]
+usage = 'flag "-n --dry-run" help="Show what would be uploaded without changing anything"'
+run = '''
+if [ "${usage_dry_run:-false}" = "true" ]; then
+  aws --profile cljson s3 sync target/deploy/ s3://cljson.com --delete --dryrun
+  exit 0
+fi
+aws --profile cljson s3 sync target/deploy/ s3://cljson.com --delete
+# The cljson user can only write to its bucket, so invalidation uses the admin key.
+aws --profile admin cloudfront create-invalidation --distribution-id E2E1CRMB9INGAL --paths '/*' --query 'Invalidation.Id' --output text
+'''

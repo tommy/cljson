@@ -1,10 +1,10 @@
 {:deps {org.clojure/clojure       {:mvn/version "1.9.0"}
         org.clojure/clojurescript {:mvn/version "1.10.339"}
-        reagent                   {:mvn/version "0.8.1"}}
+        reagent/reagent                   {:mvn/version "0.8.1"}}
  :paths ["src" "resources"]
  :aliases {:fig {:extra-deps
-                 {com.bhauman/rebel-readline-cljs {:mvn/version "0.1.4"}
-                  com.bhauman/figwheel-main       {:mvn/version "0.1.9"}}}
+                 {com.bhauman/rebel-readline-cljs {:mvn/version "0.1.12"}
+                  com.bhauman/figwheel-main       {:mvn/version "0.2.20"}}}
            :build {:extra-paths ["target/dev"]
                    :main-opts ["-m" "figwheel.main" "-b" "dev" "-r"]}
            :package {:main-opts ["-m" "figwheel.main" "-bo" "production"]}}}
