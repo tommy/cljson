@@ -79,7 +79,7 @@
                   :margin "0.25em 0.75em 0 0"
                   :fontSize "smaller"}}
     "by "
-    [:a {:href "http://twitter.com/papungha"}
+    [:a {:href "https://twitter.com/papungha"}
      "tommy"]]])
 
 (defn ^:export main
